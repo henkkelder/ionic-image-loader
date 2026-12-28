@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, Renderer2 } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output, Renderer2 } from '@angular/core';
 import { ImageLoaderConfigService } from './services/image-loader-config.service';
 import { ImageLoaderService } from './services/image-loader.service';
 
@@ -28,7 +28,9 @@ export interface ImageAttribute {
     styles: [
         'ion-spinner { float: none; margin-left: auto; margin-right: auto; display: block; }',
     ],
-    standalone: false
+    standalone: false,
+    // Spinner state is updated from an async callback.
+    changeDetection: ChangeDetectionStrategy.Default
 })
 export class IonicImageLoaderComponent implements OnInit {
   /**

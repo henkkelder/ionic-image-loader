@@ -1,4 +1,4 @@
-# ionic-image-loader for ionic V5 / Angular 19
+# ionic-image-loader for ionic V5 / Angular 22
 
 This is a fork of (https://github.com/zyramedia/ionic-image-loader) that is no longer maintained.
 
