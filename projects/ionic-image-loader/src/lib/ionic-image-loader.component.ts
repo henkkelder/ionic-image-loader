@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output, Renderer2 } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnInit, Output, Renderer2 } from '@angular/core';
 import { ImageLoaderConfigService } from './services/image-loader-config.service';
 import { ImageLoaderService } from './services/image-loader.service';
 
@@ -98,6 +98,7 @@ export class IonicImageLoaderComponent implements OnInit {
     private renderer: Renderer2,
     private imageLoader: ImageLoaderService,
     private config: ImageLoaderConfigService,
+    private cdr: ChangeDetectorRef,
   ) {
   }
 
@@ -150,6 +151,7 @@ export class IonicImageLoaderComponent implements OnInit {
         this.setImage(this.fallbackUrl);
       } else {
         this.isLoading = false;
+        this.cdr.markForCheck();
       }
     }
   }
@@ -188,6 +190,8 @@ export class IonicImageLoaderComponent implements OnInit {
    */
   private setImage(imageUrl: string, stopLoading: boolean = true): void {
     this.isLoading = !stopLoading;
+    // getImagePath() is asynchroon; zonder markForCheck blijft de spinner in de view staan.
+    this.cdr.markForCheck();
 
     if (this._useImg) {
       // Using <img> tag
